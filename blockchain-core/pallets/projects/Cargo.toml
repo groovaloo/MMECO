@@ -1,0 +1,30 @@
+[package]
+name = "pallet-projects"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+codec = { package = "parity-scale-codec", version = "3.6.1", default-features = false, features = ["derive"] }
+scale-info = { version = "2.10.0", default-features = false, features = ["derive"] }
+
+# Adiciona estas duas linhas:
+frame-support = { workspace = true }
+frame-system = { workspace = true }
+pallet-reputation = { path = "../reputation", default-features = false }
+
+[dev-dependencies]
+sp-io = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+pallet-balances = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+
+[features]
+default = ["std"]
+std = [
+    "codec/std",
+    "scale-info/std",
+    "frame-support/std",
+    "frame-system/std",
+    "pallet-reputation/std",
+]
+runtime-benchmarks = []
+try-runtime = []

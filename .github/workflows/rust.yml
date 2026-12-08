@@ -1,0 +1,39 @@
+name: Testar e compilar o MMECO
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04  # um compilador C++ mais recente não aceita o RocksDB desta versão
+    defaults:
+      run:
+        working-directory: blockchain-core
+    env:
+      WASM_BUILD_RUSTFLAGS: "-C link-arg=--allow-undefined"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependências do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config clang libclang-dev libssl-dev protobuf-compiler cmake
+
+      - name: Rust (a versão de rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: blockchain-core
+
+      - name: Testes das pallets e do runtime
+        run: cargo test --locked -p pallet-reputation -p pallet-projects -p pallet-governance -p mmeco-runtime
+
+      - name: Compilar o nó
+        run: cargo build --locked -p mmeco-node

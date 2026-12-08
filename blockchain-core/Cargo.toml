@@ -1,0 +1,71 @@
+[workspace]
+resolver = "2"
+members = [
+    "node",
+    "runtime",
+    "pallets/governance",
+    "pallets/projects",
+    "pallets/reputation",
+]
+
+[workspace.package]
+authors = ["Moral Money Team"]
+edition = "2021"
+repository = "https://github.com/nuno/mmeco"
+
+[workspace.dependencies]
+# Mudámos TUDO para o ramo "stable2412" para fugir da biblioteca apagada (ark-vrf yanked) do master!
+polkadot-sdk = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+substrate-wasm-builder = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+
+sc-cli = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-service = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-executor = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-network = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-rpc = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-rpc-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-consensus = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-consensus-aura = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-consensus-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-transaction-pool = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-transaction-pool-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-consensus-manual-seal = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-basic-authorship = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sc-client-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+
+sp-io = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-core = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-consensus-aura = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-consensus-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-timestamp = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-inherents = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-keyring = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sp-api = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+sp-blockchain = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+sp-block-builder = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+
+frame-system = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+frame-support = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412", default-features = false }
+
+substrate-build-script-utils = { git = "https://github.com/paritytech/polkadot-sdk", branch = "stable2412" }
+
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+serde_json = { version = "1.0", default-features = false }
+scale-info = { version = "2.10", default-features = false, features = ["derive"] }
+parity-scale-codec = { version = "3.6", default-features = false, features = ["derive"] }
+hex-literal = "0.4.1"
+clap = { version = "4.4", features = ["derive"] }
+anyhow = "1.0"
+jsonrpsee = { version = "0.24", features = ["server", "macros"] }
+tokio = { version = "1.36", features = ["full"] }
+
+[profile.release]
+panic = "unwind"
+
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[patch.crates-io]
+core2 = { path = "vendor/core2-0.4.0" }
